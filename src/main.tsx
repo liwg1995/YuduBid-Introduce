@@ -70,6 +70,14 @@ const workspaceScreens = [
   }
 ];
 
+const factoryScreens = [
+  { key: "chat", label: "开发对话", title: "围绕项目对话，查看执行状态与操作记录。" },
+  { key: "tasks", label: "流程任务", title: "按阶段推进需求、设计、开发与测试，跟踪每一步。" },
+  { key: "delivery", label: "交付档案", title: "集中查看已确认的阶段文档与代码变更。" },
+  { key: "templates", label: "流程模板", title: "选择前端、后端、缺陷修复等标准流程，创建任务。" },
+  { key: "resources", label: "资源与配置", title: "统一管理角色、Git 仓库、技能与 MCP、模型与开发执行器。" }
+];
+
 const workspaceVersions = [
   { key: "new", label: "启象" },
   { key: "old", label: "守矩" }
@@ -224,6 +232,7 @@ function HeroBackground() {
 function App() {
   const { release, status } = useRelease();
   const [activeScreen, setActiveScreen] = useState(bidScreens[0]);
+  const [activeFactory, setActiveFactory] = useState(factoryScreens[0]);
   const lightbox = useRef<HTMLDialogElement>(null);
   const [preview, setPreview] = useState<{ image: string; label: string } | null>(null);
 
@@ -286,7 +295,7 @@ function App() {
           <div className="hero-copy">
             <p className="eyebrow">禹都 AI 解决方案助手</p>
             <TypingTitle />
-            <p className="intro">八个业务空间，一个本地 AI 工作台。</p>
+            <p className="intro">从文档到软件，一个本地 AI 工作台。</p>
             <div className="actions">
               <a className="button primary" href="#download">立即下载</a>
               <a className="button outline" href="#showcase">探索功能</a>
@@ -322,6 +331,29 @@ function App() {
             <h2>每项工作，都有自己的工作台。</h2>
           </header>
           <div className="workspace-grid">
+            <article id="factory" className="workspace factory">
+              <span className="factory-edition">仅支持启象</span>
+              <h3>软件工厂</h3>
+              <p>从需求到开发，让交付有迹可循。</p>
+              <div className="screen-controls factory-controls" role="group" aria-label="选择软件工厂界面">
+                {factoryScreens.map((screen) => (
+                  <button type="button" key={screen.key}
+                    aria-pressed={activeFactory.key === screen.key}
+                    onClick={() => setActiveFactory(screen)}>
+                    {screen.label}
+                  </button>
+                ))}
+              </div>
+              <figure className="factory-figure" key={activeFactory.key}>
+                <figcaption aria-live="polite">{activeFactory.title}</figcaption>
+                <button type="button" className="image-trigger" aria-haspopup="dialog"
+                  aria-label={`放大查看软件工厂的${activeFactory.label}界面`}
+                  onClick={() => openPreview(`/assets/factory-${activeFactory.key}.webp`, `软件工厂 · ${activeFactory.label} · 启象`)}>
+                  <img className="screenshot" src={`/assets/factory-${activeFactory.key}.webp`}
+                    loading="lazy" width="1800" height="1055" alt={`软件工厂启象界面 · ${activeFactory.label}`} />
+                </button>
+              </figure>
+            </article>
             {workspaceScreens.map((screen) => (
               <article className="workspace" key={screen.key}>
                 <h3>{screen.label}</h3>

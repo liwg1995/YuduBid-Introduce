@@ -131,7 +131,7 @@ h2 { font-size: clamp(29px, 4.2vw, 58px); line-height: 1.15; letter-spacing: -.0
   padding: clamp(24px, 4vw, 56px) clamp(18px, 3.3vw, 54px) 0;
   overflow: hidden;
 }
-.workspace:nth-child(even) { background: #edf2f9; }
+.workspace:nth-child(odd) { background: #edf2f9; }
 .workspace h3 { font-size: clamp(25px, 3.2vw, 42px); letter-spacing: -.04em; }
 .workspace p { margin: 10px 0 12px; color: var(--muted); line-height: 1.55; }
 .text-link { justify-content: center; color: var(--blue); gap: 5px; font-size: 14px; }
@@ -380,4 +380,25 @@ html:has(.lightbox[open]) { overflow: hidden; }
 
 @keyframes type-caret-blink {
   50% { opacity: 0; }
+}
+
+
+.factory { background: var(--paper); }
+.factory-edition {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 12px;
+  border: 1px solid #b7cceb;
+  border-radius: 999px;
+  color: #285c96;
+  font-size: 12px;
+}
+.factory-controls { margin: 10px 0 0; }
+.factory-controls button { color: var(--muted); border-color: #c5cbd5; }
+.factory-controls button:hover { background: #e1e8f2; }
+.factory-controls button[aria-pressed="true"] { background: #1d1d1f; color: #fff; }
+.factory-figure { width: 100%; max-width: 1080px; margin: 16px 0 0; }
+.factory-figure figcaption { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
+@media (prefers-reduced-motion: no-preference) {
+  .factory-figure { animation: page-rise .48s cubic-bezier(.2, .75, .25, 1) both; }
 }
