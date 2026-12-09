@@ -301,7 +301,7 @@ function App() {
               <a className="button outline" href="#showcase">探索功能</a>
             </div>
           </div>
-          <img className="hero-image screenshot" src="/assets/ui-workspace.webp" width="2000" height="1165" fetchPriority="high" alt="禹都工作台首页，展示八个业务空间" />
+          <img className="hero-image screenshot" src="/assets/ui-workspace.webp" width="2000" height="1167" fetchPriority="high" alt="禹都工作台首页，展示含软件工厂在内的九个业务空间" />
         </section>
 
         <section id="showcase" className="bid-section">
