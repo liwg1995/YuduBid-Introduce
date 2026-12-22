@@ -7,6 +7,7 @@ import { Briefcase } from "@phosphor-icons/react/dist/csr/Briefcase";
 import { GitBranch } from "@phosphor-icons/react/dist/csr/GitBranch";
 import { GithubLogo } from "@phosphor-icons/react/dist/csr/GithubLogo";
 import { MagnifyingGlassPlus } from "@phosphor-icons/react/dist/csr/MagnifyingGlassPlus";
+import { Play } from "@phosphor-icons/react/dist/csr/Play";
 import { SquaresFour } from "@phosphor-icons/react/dist/csr/SquaresFour";
 import { WindowsLogo } from "@phosphor-icons/react/dist/csr/WindowsLogo";
 import { X } from "@phosphor-icons/react/dist/csr/X";
@@ -229,6 +230,61 @@ function HeroBackground() {
   );
 }
 
+function ProductFilm() {
+  const video = useRef<HTMLVideoElement>(null);
+  const playButton = useRef<HTMLButtonElement>(null);
+  const restoreFocus = useRef(false);
+  const [started, setStarted] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    if (started) {
+      void video.current?.play().catch(() => {
+        // Native controls remain available when autoplay is restricted.
+      });
+      video.current?.focus();
+    } else if (restoreFocus.current) {
+      playButton.current?.focus();
+      restoreFocus.current = false;
+    }
+  }, [started]);
+
+  function closeFilm() {
+    video.current?.pause();
+    restoreFocus.current = true;
+    setStarted(false);
+    setFailed(false);
+  }
+
+  return (
+    <section id="film" className="product-film" aria-labelledby="film-title">
+      <header className="film-heading">
+        <p className="eyebrow">产品影片</p>
+        <h2 id="film-title">90 秒，看见工作的更多可能。</h2>
+        <p>从资料整理、方案写作，到软件开发与交付。</p>
+      </header>
+      <div className="film-frame">
+        <video key={started ? "player" : "poster"} ref={video} controls={started} playsInline preload="none" tabIndex={started ? 0 : -1}
+          src={started ? "/assets/product-film.mp4" : undefined}
+          poster="/assets/product-film-poster.webp"
+          aria-label="禹都AI解决方案助手产品宣传片"
+          onError={() => setFailed(true)} />
+        <button ref={playButton} type="button" className="film-cover" hidden={started}
+          onClick={() => setStarted(true)} aria-label="播放禹都AI解决方案助手的90秒产品影片">
+          <span className="film-play"><Play weight="fill" aria-hidden="true" /></span>
+          <span className="film-cover-title">看见，从想法到成果。</span>
+          <span className="film-duration">观看产品影片 · 01:30</span>
+        </button>
+      </div>
+      <div className="film-caption">
+        <span>禹都 AI 解决方案助手</span>
+        {started ? <button type="button" onClick={closeFilm}>收起影片 ↑</button> : <span>九大工作空间，一段完整旅程。</span>}
+      </div>
+      {failed && <p role="alert" className="film-error">视频暂时无法播放。<a href="/assets/product-film.mp4">打开视频文件</a></p>}
+    </section>
+  );
+}
+
 function App() {
   const { release, status } = useRelease();
   const [activeScreen, setActiveScreen] = useState(bidScreens[0]);
@@ -303,6 +359,8 @@ function App() {
           </div>
           <img className="hero-image screenshot" src="/assets/ui-workspace.webp" width="2000" height="1167" fetchPriority="high" alt="禹都工作台首页，展示含软件工厂在内的九个业务空间" />
         </section>
+
+        <ProductFilm />
 
         <section id="showcase" className="bid-section">
           <p className="eyebrow">招投标工作流</p>
