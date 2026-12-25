@@ -1,0 +1,47 @@
+{
+  "tag_name": "v0.13.0",
+  "published_at": "2026-12-24T13:39:34Z",
+  "html_url": "https://github.com/liwg1995/YuduBid/releases/tag/v0.13.0",
+  "assets": [
+    {
+      "name": "YuDuBid-0.13.0-mac-arm64-manual-package.zip",
+      "browser_download_url": "https://github.com/liwg1995/YuduBid/releases/download/v0.13.0/YuDuBid-0.13.0-mac-arm64-manual-package.zip",
+      "size": 197619028
+    },
+    {
+      "name": "YuDuBid-0.13.0-mac-arm64.dmg",
+      "browser_download_url": "https://github.com/liwg1995/YuduBid/releases/download/v0.13.0/YuDuBid-0.13.0-mac-arm64.dmg",
+      "size": 197770187
+    },
+    {
+      "name": "YuDuBid-0.13.0-mac-x64-manual-package.zip",
+      "browser_download_url": "https://github.com/liwg1995/YuduBid/releases/download/v0.13.0/YuDuBid-0.13.0-mac-x64-manual-package.zip",
+      "size": 202662641
+    },
+    {
+      "name": "YuDuBid-0.13.0-mac-x64.dmg",
+      "browser_download_url": "https://github.com/liwg1995/YuduBid/releases/download/v0.13.0/YuDuBid-0.13.0-mac-x64.dmg",
+      "size": 202823665
+    },
+    {
+      "name": "YuDuBid-0.13.0-macOS-sha256.txt",
+      "browser_download_url": "https://github.com/liwg1995/YuduBid/releases/download/v0.13.0/YuDuBid-0.13.0-macOS-sha256.txt",
+      "size": 406
+    },
+    {
+      "name": "YuDuBid-0.13.0-win-x64.exe",
+      "browser_download_url": "https://github.com/liwg1995/YuduBid/releases/download/v0.13.0/YuDuBid-0.13.0-win-x64.exe",
+      "size": 191560221
+    },
+    {
+      "name": "YuDuBid-0.13.0-win-x64.zip",
+      "browser_download_url": "https://github.com/liwg1995/YuduBid/releases/download/v0.13.0/YuDuBid-0.13.0-win-x64.zip",
+      "size": 241745294
+    },
+    {
+      "name": "YuDuBid-0.13.0-Windows-sha256.txt",
+      "browser_download_url": "https://github.com/liwg1995/YuduBid/releases/download/v0.13.0/YuDuBid-0.13.0-Windows-sha256.txt",
+      "size": 186
+    }
+  ]
+}

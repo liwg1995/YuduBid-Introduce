@@ -4,6 +4,8 @@ import { AppleLogo } from "@phosphor-icons/react/dist/csr/AppleLogo";
 import { ArrowRight } from "@phosphor-icons/react/dist/csr/ArrowRight";
 import { BookOpen } from "@phosphor-icons/react/dist/csr/BookOpen";
 import { Briefcase } from "@phosphor-icons/react/dist/csr/Briefcase";
+import { CaretDown } from "@phosphor-icons/react/dist/csr/CaretDown";
+import { CheckCircle } from "@phosphor-icons/react/dist/csr/CheckCircle";
 import { GitBranch } from "@phosphor-icons/react/dist/csr/GitBranch";
 import { GithubLogo } from "@phosphor-icons/react/dist/csr/GithubLogo";
 import { MagnifyingGlassPlus } from "@phosphor-icons/react/dist/csr/MagnifyingGlassPlus";
@@ -108,32 +110,156 @@ function pickAsset(release: Release, matcher: (asset: ReleaseAsset) => boolean) 
   return release.assets.find(matcher);
 }
 
+type InstallerPlatform = "win-x64" | "mac-arm64" | "mac-x64";
+
+type BrowserPlatformData = {
+  platform?: string;
+  architecture?: string;
+  bitness?: string;
+  mobile?: boolean;
+};
+
+async function detectInstallerPlatform(): Promise<InstallerPlatform | null> {
+  const ua = navigator.userAgent;
+  if (/Android|iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return null;
+  const clientHints = (navigator as Navigator & {
+    userAgentData?: {
+      getHighEntropyValues(hints: string[]): Promise<BrowserPlatformData>;
+    };
+  }).userAgentData;
+
+  if (clientHints) {
+    try {
+      const data = await clientHints.getHighEntropyValues(["architecture", "bitness"]);
+      if (data.mobile) return null;
+      const architecture = data.architecture?.toLowerCase();
+      if (data.platform === "macOS") {
+        if (architecture === "arm" || architecture === "arm64") return "mac-arm64";
+        if (architecture === "x86" || architecture === "x86_64") return "mac-x64";
+        return null;
+      }
+      if (data.platform === "Windows") {
+        if (architecture === "arm" || architecture === "arm64" || data.bitness === "32") return null;
+        if ((architecture === "x86" && data.bitness === "64") || architecture === "x86_64") return "win-x64";
+      } else if (data.platform) {
+        return null;
+      }
+    } catch {
+      // Fall back to explicit architecture tokens when hints are unavailable.
+    }
+  }
+
+  if (/Windows/i.test(ua) && /Win64|WOW64|x64|amd64/i.test(ua) && !/ARM|aarch64/i.test(ua)) return "win-x64";
+  // macOS browsers may report Intel even on Apple Silicon.
+  return null;
+}
+
+function isRelease(data: unknown): data is Release {
+  if (!data || typeof data !== "object") return false;
+  const release = data as Release;
+  return typeof release.tag_name === "string" && !!release.tag_name
+    && typeof release.published_at === "string" && Number.isFinite(Date.parse(release.published_at))
+    && typeof release.html_url === "string" && Array.isArray(release.assets)
+    && release.assets.every((asset) => typeof asset.name === "string"
+      && typeof asset.browser_download_url === "string" && typeof asset.size === "number");
+}
+
 function useRelease() {
   const [release, setRelease] = useState<Release | null>(null);
-  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [status, setStatus] = useState<"loading" | "ready" | "cached" | "error">("loading");
 
   useEffect(() => {
-    const controller = new AbortController();
-    fetch(`https://api.github.com/repos/liwg1995/YuduBid/releases/latest?ts=${Date.now()}`, {
-      signal: controller.signal,
-      cache: "no-store",
-      headers: { Accept: "application/vnd.github+json" }
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error("release request failed");
-        return res.json();
-      })
-      .then((data: Release) => {
-        if (!data.tag_name || !data.published_at || !data.html_url || !Array.isArray(data.assets)) {
-          throw new Error("invalid release response");
-        }
-        setRelease(data);
+    const controllers: AbortController[] = [];
+    let cancelled = false;
+    let cached: Release | null = null;
+    let fresh = false;
+    const cacheKey = "yudu-release-cache-v2";
+    try {
+      const saved = JSON.parse(localStorage.getItem(cacheKey) || "null");
+      if (isRelease(saved?.release)) {
+        cached = saved.release;
+        const age = Date.now() - saved.fetchedAt;
+        fresh = age >= 0 && age < 15 * 60 * 1000;
+      }
+    } catch {
+      // Downloads also work when browser storage is unavailable.
+    }
+
+    async function requestRelease(url: string, gitcode = false) {
+      const controller = new AbortController();
+      controllers.push(controller);
+      const timeout = window.setTimeout(() => controller.abort(), 6000);
+      try {
+        const response = await fetch(url, {
+          signal: controller.signal,
+          headers: { Accept: "application/json" }
+        });
+        if (!response.ok) throw new Error("Release service unavailable");
+        const raw = await response.json();
+        const data: unknown = gitcode ? {
+          tag_name: raw.tag_name,
+          published_at: raw.created_at,
+          html_url: "https://gitcode.com/oleime/YuduBid/releases",
+          assets: Array.isArray(raw.assets) ? raw.assets
+            .filter((asset: { type?: string }) => asset.type === "attach")
+            .map((asset: ReleaseAsset) => ({
+              name: asset.name, browser_download_url: asset.browser_download_url, size: asset.size ?? 0
+            })) : []
+        } : raw;
+        if (!isRelease(data) || !data.assets.some((asset) => /\.(exe|dmg)$/i.test(asset.name))) throw new Error("Invalid release");
+        return data;
+      } finally {
+        window.clearTimeout(timeout);
+      }
+    }
+
+    async function loadRelease() {
+      if (cached && fresh) {
+        setRelease(cached);
         setStatus("ready");
-      })
-      .catch((error) => {
-        if (error.name !== "AbortError") setStatus("error");
-      });
-    return () => controller.abort();
+        return;
+      }
+      // Offer known installers while checking for updates, even on a slow network.
+      let fallback = cached;
+      let live = false;
+      if (fallback) setRelease(fallback);
+      const local = requestRelease("/release.json").then((snapshot) => {
+        if (cancelled || live) return;
+        if (!fallback || Date.parse(snapshot.published_at) >= Date.parse(fallback.published_at)) {
+          fallback = snapshot;
+          setRelease(snapshot);
+        }
+      }).catch(() => { /* The browser cache is still usable offline. */ });
+      const providers = [
+        { url: "https://api.gitcode.com/api/v5/repos/oleime/YuduBid/releases/latest", gitcode: true },
+        { url: "https://api.github.com/repos/liwg1995/YuduBid/releases/latest", gitcode: false }
+      ];
+      for (const provider of providers) {
+        try {
+          const data = await requestRelease(provider.url, provider.gitcode);
+          if (cancelled) return;
+          live = true;
+          setRelease(data);
+          setStatus("ready");
+          try {
+            localStorage.setItem(cacheKey, JSON.stringify({ release: data, fetchedAt: Date.now() }));
+          } catch {
+            // Storage restrictions must not prevent a download.
+          }
+          return;
+        } catch {
+          if (cancelled) return;
+        }
+      }
+      await local;
+      if (cancelled) return;
+      setStatus(fallback ? "cached" : "error");
+    }
+    void loadRelease();
+    return () => {
+      cancelled = true;
+      controllers.forEach((controller) => controller.abort());
+    };
   }, []);
 
   return { release, status };
@@ -200,6 +326,7 @@ function TypingTitle() {
 
 function HeroBackground() {
   const video = useRef<HTMLVideoElement>(null);
+  const userPaused = useRef(false);
   const [enabled, setEnabled] = useState(false);
   const [playing, setPlaying] = useState(false);
 
@@ -211,16 +338,40 @@ function HeroBackground() {
     return () => preference.removeEventListener("change", update);
   }, []);
 
+  useEffect(() => {
+    const media = video.current;
+    if (!media) return;
+    let visible = false;
+    const sync = () => {
+      if (!visible || document.hidden || userPaused.current) media.pause();
+      else void media.play().catch(() => {});
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(media);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [enabled]);
+
   if (!enabled) return null;
   return (
     <>
       <div className="hero-background" aria-hidden="true">
-        <video ref={video} src="/assets/hero-background.mp4" muted loop playsInline autoPlay
-          onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+        <video ref={video} muted loop playsInline preload="none"
+          onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
+          <source media="(max-width: 960px)" src="/assets/hero-background-960.mp4" type="video/mp4" />
+          <source src="/assets/hero-background.mp4" type="video/mp4" />
+        </video>
       </div>
       <button className="hero-video-toggle" type="button" onClick={() => {
         const media = video.current;
         if (!media) return;
+        userPaused.current = !media.paused;
         if (media.paused) void media.play().catch(() => {});
         else media.pause();
       }}>
@@ -260,7 +411,7 @@ function ProductFilm() {
     <section id="film" className="product-film" aria-labelledby="film-title">
       <header className="film-heading">
         <p className="eyebrow">产品影片</p>
-        <h2 id="film-title">90 秒，看见工作的更多可能。</h2>
+        <h2 id="film-title">90 秒，<span>看见工作的更多可能。</span></h2>
         <p>从资料整理、方案写作，到软件开发与交付。</p>
       </header>
       <div className="film-frame">
@@ -285,8 +436,57 @@ function ProductFilm() {
   );
 }
 
+function CopyrightYear() {
+  const [year, setYear] = useState(() => new Date().getFullYear());
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const update = () => {
+      clearTimeout(timer);
+      const now = new Date();
+      setYear(now.getFullYear());
+      const nextYear = new Date(now.getFullYear() + 1, 0, 1).getTime();
+      timer = setTimeout(update, Math.max(1, Math.min(nextYear - now.getTime(), 86400000)));
+    };
+    update();
+    document.addEventListener("visibilitychange", update);
+    return () => { clearTimeout(timer); document.removeEventListener("visibilitychange", update); };
+  }, []);
+  return year;
+}
+
 function App() {
   const { release, status } = useRelease();
+  const [detectedPlatform, setDetectedPlatform] = useState<InstallerPlatform | null>(null);
+  useEffect(() => {
+    let active = true;
+    void detectInstallerPlatform().then((platform) => {
+      if (active) setDetectedPlatform(platform);
+    });
+    return () => { active = false; };
+  }, []);
+
+  const [downloadOptionsOpen, setDownloadOptionsOpen] = useState(false);
+  const downloadPicker = useRef<HTMLDivElement>(null);
+  const downloadToggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!downloadOptionsOpen) return;
+    const closeOutside = (event: PointerEvent) => {
+      if (!downloadPicker.current?.contains(event.target as Node)) setDownloadOptionsOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setDownloadOptionsOpen(false);
+        downloadToggle.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [downloadOptionsOpen]);
+
   const [activeScreen, setActiveScreen] = useState(bidScreens[0]);
   const [activeFactory, setActiveFactory] = useState(factoryScreens[0]);
   const lightbox = useRef<HTMLDialogElement>(null);
@@ -298,15 +498,18 @@ function App() {
   }
 
   const downloads = useMemo(() => {
-    const windows = release && pickAsset(release, (asset) => asset.name.endsWith(".exe") && asset.name.toLowerCase().includes("win"));
+    const windows = release && pickAsset(release, (asset) => asset.name.endsWith(".exe") && asset.name.toLowerCase().includes("win") && !/arm64|aarch64|ia32|win32/i.test(asset.name));
     const macArm = release && pickAsset(release, (asset) => asset.name.endsWith(".dmg") && asset.name.toLowerCase().includes("arm64"));
     const macIntel = release && pickAsset(release, (asset) => asset.name.endsWith(".dmg") && asset.name.toLowerCase().includes("x64"));
     return [
-      { label: "Windows", detail: "x64 exe 安装包", icon: WindowsLogo, asset: windows },
-      { label: "macOS", detail: "Apple 芯片 dmg", icon: AppleLogo, asset: macArm },
-      { label: "macOS", detail: "Intel x86 dmg", icon: AppleLogo, asset: macIntel }
+      { key: "win-x64", label: "Windows", shortLabel: "Windows", detail: "x64 exe 安装包", icon: WindowsLogo, asset: windows },
+      { key: "mac-arm64", label: "macOS", shortLabel: "Mac · Apple 芯片", detail: "Apple 芯片 dmg", icon: AppleLogo, asset: macArm },
+      { key: "mac-x64", label: "macOS", shortLabel: "Mac · Intel", detail: "Intel x64 dmg", icon: AppleLogo, asset: macIntel }
     ];
   }, [release]);
+
+  const matchedDownload = downloads.find((item) => item.key === detectedPlatform);
+  const downloadHref = matchedDownload?.asset?.browser_download_url ?? "#download";
 
   const releaseDate = release
     ? new Date(release.published_at).toLocaleDateString("zh-CN", { year: "numeric", month: "2-digit", day: "2-digit" })
@@ -317,7 +520,7 @@ function App() {
       <nav className="nav" aria-label="网站导航">
         <div className="nav-inner">
           <a className="brand" href="#top">
-            <img src="/assets/yudubid-icon.png" width="24" height="24" alt="" />
+            <img src="/assets/brand.webp" width="24" height="24" alt="" />
             <span>禹都AI解决方案助手</span>
           </a>
           <div className="nav-links">
@@ -326,7 +529,10 @@ function App() {
             <a href="#usage"><BookOpen aria-hidden="true" />使用指南</a>
             <a href="#source"><GitBranch aria-hidden="true" />开源</a>
           </div>
-          <a className="button primary nav-download" href="#download">下载</a>
+          <a className="button primary nav-download" href={downloadHref}
+            title={matchedDownload?.asset ? `下载适用于当前系统的 ${matchedDownload.shortLabel} 安装包` : "选择安装版本"}>
+            {matchedDownload?.asset ? `下载 ${matchedDownload.shortLabel}` : "下载"}
+          </a>
         </div>
       </nav>
 
@@ -349,15 +555,48 @@ function App() {
           }}>
           <HeroBackground />
           <div className="hero-copy">
+            <div className="season-greeting-slot" />
             <p className="eyebrow">禹都 AI 解决方案助手</p>
             <TypingTitle />
             <p className="intro">从文档到软件，一个本地 AI 工作台。</p>
             <div className="actions">
-              <a className="button primary" href="#download">立即下载</a>
+              <div className="download-picker" ref={downloadPicker} onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDownloadOptionsOpen(false);
+              }}>
+                <div className="download-split">
+                  <a className="button primary" href={downloadHref}>
+                    {matchedDownload?.asset ? `下载 ${matchedDownload.shortLabel}` : "立即下载"}
+                  </a>
+                  <button ref={downloadToggle} type="button" className="download-toggle"
+                    aria-label="下载其他版本" aria-expanded={downloadOptionsOpen}
+                    aria-controls="download-options" onClick={() => setDownloadOptionsOpen(!downloadOptionsOpen)}>
+                    <CaretDown size={16} aria-hidden="true" />
+                  </button>
+                </div>
+                {downloadOptionsOpen && (
+                  <div id="download-options" className="download-options">
+                    <p>下载其他版本</p>
+                    {downloads.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <a key={item.key}
+                          href={item.asset?.browser_download_url ?? "#download"}
+                          onClick={() => setDownloadOptionsOpen(false)}>
+                          <Icon size={20} aria-hidden="true" />
+                          <span><strong>{item.shortLabel}</strong><small>{item.detail}</small></span>
+                          {item.key === matchedDownload?.key && <span className="download-option-match">当前系统</span>}
+                        </a>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
               <a className="button outline" href="#showcase">探索功能</a>
             </div>
           </div>
-          <img className="hero-image screenshot" src="/assets/ui-workspace.webp" width="2000" height="1167" fetchPriority="high" alt="禹都工作台首页，展示含软件工厂在内的九个业务空间" />
+          <div className="hero-image-frame">
+            <img className="hero-image screenshot" src="/assets/ui-workspace.webp" width="2000" height="1167" fetchPriority="high" alt="禹都工作台首页，展示含软件工厂在内的九个业务空间" />
+          </div>
         </section>
 
         <ProductFilm />
@@ -365,7 +604,7 @@ function App() {
         <section id="showcase" className="bid-section">
           <p className="eyebrow">招投标工作流</p>
           <h2>从找机会，到交标书。</h2>
-          <p className="intro">研判机会、生成方案、复用知识，交付前逐项检查。</p>
+          <p className="intro"><span>研判机会，生成方案。</span><span>复用已有知识，交付前逐项检查。</span></p>
           <div className="screen-controls" role="group" aria-label="选择招投标界面">
             {bidScreens.map((screen) => (
               <button key={screen.key} type="button" aria-pressed={activeScreen.key === screen.key}
@@ -386,7 +625,7 @@ function App() {
         <section id="features" className="workspaces">
           <header className="section-heading">
             <p className="eyebrow">业务空间</p>
-            <h2>每项工作，都有自己的工作台。</h2>
+            <h2>每项工作，<span>都有自己的工作台。</span></h2>
           </header>
           <div className="workspace-grid">
             <article id="factory" className="workspace factory">
@@ -450,16 +689,23 @@ function App() {
 
       <section id="download" className="download">
         <div className="download-copy">
-          <h2 >获取最新版</h2>
+          <h2>获取最新版</h2>
           <p>
             {release ? (
-              <>当前最新版本 <strong>{release.tag_name}</strong>，发布于 {releaseDate}。</>
+              <>
+                <span>{status === "ready" ? "当前最新版本" : "最近可用版本"} <strong>{release.tag_name}</strong></span>{" "}
+                <span>· 发布于 {releaseDate}</span>{" "}
+                <span className="download-source">下载来源 {release.html_url.includes("gitcode.com") ? "GitCode" : "GitHub"}</span>
+                {status === "loading" && "（检查更新中）"}
+              </>
             ) : status === "loading" ? (
-              "正在从 GitHub 获取最新版本…"
+              "正在获取最新版本…"
             ) : (
-              "暂时无法获取最新版本，请稍后刷新重试。"
+              "下载信息暂时不可用，可前往 GitCode 或 GitHub 获取安装包。"
             )}
           </p>
+        </div>
+        <div className="download-meta">
           <nav id="source" className="repo-links" aria-label="开源仓库">
             <a className="repo-link" href="https://github.com/liwg1995/YuduBid" target="_blank" rel="noreferrer">
               <GithubLogo aria-hidden="true" /> GitHub
@@ -468,16 +714,35 @@ function App() {
               <GitBranch aria-hidden="true" /> GitCode
             </a>
           </nav>
+          <div className="system-match-note" role="status">
+            {matchedDownload ? (
+              <span className="system-match-confirmation">
+                <CheckCircle weight="fill" size={18} aria-hidden="true" />
+                <span>已识别 <strong>{matchedDownload.shortLabel}</strong>{!matchedDownload.asset && (status === "loading" ? " · 正在准备下载信息" : " · 可前往发布页下载")}</span>
+              </span>
+            ) : <><span>请选择适合你电脑的版本。</span>{" "}<span>Mac 可在「关于本机」中查看芯片类型。</span></>}
+          </div>
         </div>
         <div className="download-grid">
           {downloads.map((item) => {
             const Icon = item.icon;
-            const disabled = !item.asset;
+            const matched = item.key === matchedDownload?.key;
             return (
               <a
-                className="download-card"
+                className={`download-card${matched ? " matched" : ""}`}
+                onPointerMove={(event) => {
+                  if (!matched || event.pointerType !== "mouse" || !matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+                  const card = event.currentTarget;
+                  const bounds = card.getBoundingClientRect();
+                  card.style.setProperty("--glow-x", `${event.clientX - bounds.left}px`);
+                  card.style.setProperty("--glow-y", `${event.clientY - bounds.top}px`);
+                }}
+                onPointerLeave={({ currentTarget }) => {
+                  currentTarget.style.removeProperty("--glow-x");
+                  currentTarget.style.removeProperty("--glow-y");
+                }}
                 key={`${item.label}-${item.detail}`}
-                href={item.asset?.browser_download_url ?? release?.html_url ?? "https://github.com/liwg1995/YuduBid/releases"}
+                href={item.asset?.browser_download_url ?? release?.html_url ?? "https://gitcode.com/oleime/YuduBid/releases"}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -485,7 +750,7 @@ function App() {
                 <span className="download-title">{item.label}</span>
                 <span>{item.detail}</span>
                 <small>{item.asset ? bytesToSize(item.asset.size) : status === "loading" ? "正在获取下载地址" : "前往 Release 页面"}</small>
-                <ArrowRight className="arrow" />
+                {matched ? <span className="matched-badge">已匹配当前系统</span> : <ArrowRight className="arrow" />}
               </a>
             );
           })}
@@ -493,8 +758,8 @@ function App() {
       </section>
 
       <footer>
-        <span>Copyright © 2026 禹都一只猫</span>
-        <a href={release?.html_url ?? "https://github.com/liwg1995/YuduBid/releases"} target="_blank" rel="noreferrer">GitHub Releases</a>
+        <span>Copyright © <CopyrightYear /> 禹都一只猫</span>
+        <a href={release?.html_url ?? "https://gitcode.com/oleime/YuduBid/releases"} target="_blank" rel="noreferrer">{release?.html_url.includes("github.com") ? "GitHub Releases" : "GitCode Releases"}</a>
       </footer>
       </main>
       <dialog ref={lightbox} className="lightbox" aria-labelledby="preview-title"

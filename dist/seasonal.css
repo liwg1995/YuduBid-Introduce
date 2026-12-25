@@ -1,0 +1,543 @@
+:root[data-season] { --season-border: color-mix(in srgb, var(--season-accent) 24%, white); }
+.season-banner { display: inline-flex; justify-content: center; align-items: center; gap: 8px; max-width: 100%; margin: 0 0 18px; padding: 7px 14px; border: 1px solid var(--season-border); border-radius: 999px; background: color-mix(in srgb, var(--season-wash) 93%, transparent); color: var(--season-accent); text-align: center; font: 12px/1.5 -apple-system, "PingFang SC", sans-serif; }
+.season-banner::before { content: var(--season-emblem); font-size: 16px; }
+.season-greeting-slot:empty { display: none; }
+.season-banner strong { display: none; }
+.season-banner span { opacity: .95; }
+.season-scene { position: fixed; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+.season-ornaments { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: flex-start; padding: 90px 14px 0; }
+.season-ornaments > span { display: block; font-size: clamp(36px, 5vw, 68px); line-height: 1.4; filter: drop-shadow(0 5px 8px rgb(0 0 0 / 10%)); }
+.season-ornaments > span::before { content: ""; display: block; height: 35px; width: 1px; background: #c6a36c; margin: -35px auto 0; }
+.season-particles { position: absolute; inset: 0; }
+.season-particles span { position: absolute; top: -30px; font: 16px/1 sans-serif; color: var(--season-accent); opacity: .4; }
+[data-season="christmas"] .season-particles span { color: #fff; font-size: 19px; filter: drop-shadow(0 0 1px #7d9eb8); opacity: .85; }
+[data-season] .hero { background: radial-gradient(ellipse at 0% 0%, var(--season-glow), transparent 65%), var(--season-wash); }
+[data-season] .hero-background::after { background: linear-gradient(180deg, color-mix(in srgb, var(--season-wash) 76%, transparent), rgb(234 242 255 / 54%) 42%, rgb(220 232 252 / 35%)); }
+[data-season] .product-film { background: radial-gradient(ellipse at bottom, var(--season-wash), transparent 70%); }
+[data-season] .film-heading::before, [data-season] .bid-section::before, [data-season] .section-heading::before, [data-season] .usage::before, [data-season] .download-copy::before {
+  content: var(--season-emblem) "  ✦  " var(--season-pair); display: block; margin-bottom: 18px; text-align: center; font-size: 28px; line-height: 1.4; color: var(--season-secondary);
+}
+[data-season] .workspace { border-top: 3px solid var(--season-accent); background: linear-gradient(135deg, var(--season-wash), #f5f5f7 75%); }
+[data-season] .workspace:nth-child(even) { border-top-color: var(--season-secondary); background: linear-gradient(135deg, #fff, var(--season-wash)); }
+[data-season] .workspace h3::after { content: "✦"; margin-left: 10px; font-size: 16px; vertical-align: middle; color: var(--season-secondary); }
+[data-season] .guide { border-top: 3px solid var(--season-accent); background: linear-gradient(135deg, var(--season-wash), #fff); }
+[data-season] .guide:nth-child(even) { border-top-color: var(--season-secondary); }
+[data-season] .usage { background: radial-gradient(ellipse at bottom, var(--season-glow), transparent 70%); }
+[data-season] .download { background: radial-gradient(ellipse at top right, var(--season-glow), transparent 70%), var(--season-wash); }
+[data-season] .film-frame { outline: 1px solid var(--season-secondary); outline-offset: 5px; }
+[data-season] footer, [data-season] .guide-footer { background: var(--season-wash); border-top-color: var(--season-border); }
+[data-season] .guide-hero { background: radial-gradient(ellipse at 0% 0%, var(--season-glow), transparent 70%), var(--season-wash); }
+[data-season] .guide-hero::before { content: var(--season-emblem) "  ✦  " var(--season-pair); display: block; margin-bottom: 18px; font-size: 28px; color: var(--season-secondary); }
+[data-season] .guide-content h2 { border-top-color: var(--season-border); }
+[data-season] .guide-content h2 span { color: var(--season-accent); }
+[data-season] .guide-content blockquote { border-inline-start-color: var(--season-accent); background: var(--season-wash); }
+[data-season="qingming"] .season-banner { background: #edf3ee; color: #3b6b57; }
+[data-season="qingming"] .season-ornaments { opacity: .5; }
+[data-season="qingming"] .season-ornaments > span { font-size: 32px; }
+@media (prefers-reduced-motion: no-preference) {
+  .season-particles span { animation: season-fall linear infinite; }
+  .season-ornaments > span { animation: season-sway 6s ease-in-out infinite alternate; transform-origin: 50% -35px; }
+  @keyframes season-fall { from { transform: translate3d(0, -30px, 0) rotate(0); opacity: 0; } 15% { opacity: .8; } 80% { opacity: .65; } to { transform: translate3d(25px, 105vh, 0) rotate(90deg); opacity: 0; } }
+  @keyframes season-sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+}
+@media (max-width: 640px) {
+  .season-banner { padding: 6px 10px; font-size: 11px; }
+  .season-ornaments { padding: 140px 4px 0; }
+  .season-ornaments > span { font-size: 30px; opacity: .85; }
+  .season-particles span:nth-child(n+9) { display: none; }
+}
+
+[data-season="spring"] { --season-accent: #b5262e; --season-secondary: #aa792b; --season-glow: #f6c9b6; --season-wash: #fff2dd; }
+[data-season="spring"] .hero-background::after { background: linear-gradient(130deg, rgb(255 230 200 / 90%), rgb(255 240 222 / 75%) 45%, rgb(233 172 150 / 52%)); }
+[data-season="spring"] .hero { background: radial-gradient(ellipse at top left, #efd1a1, transparent 50%), #fff1dc; }
+[data-season="spring"] .hero-title { color: #922830; }
+[data-season="spring"] .season-banner.spring-greeting {
+  display: inline-flex;
+  max-width: 100%;
+  gap: 18px;
+  padding: 14px 24px;
+  border-radius: 16px;
+  border: 1px solid #e4b660;
+  outline: 1px solid rgb(184 54 45 / 18%);
+  outline-offset: 4px;
+  background: radial-gradient(ellipse at top right, #d4593a, transparent 75%), #a9202b;
+  color: #fff1c3;
+  box-shadow: 0 10px 30px -15px rgb(145 32 29 / 40%);
+}
+.spring-greeting::before { display: none; }
+.spring-greeting .spring-zodiac { font-size: 48px; line-height: 1.2; opacity: 1; }
+.spring-greeting .spring-copy { text-align: left; }
+.spring-greeting .spring-year { display: block; font-size: 11px; letter-spacing: .12em; color: #f6d394; }
+.spring-greeting strong { display: block; font-size: 25px; line-height: 1.4; margin: 2px 0; letter-spacing: .12em; color: #ffe7a6; font-family: "Songti SC", "STSong", serif; }
+.spring-greeting .spring-copy > span:last-child { font-size: 11px; color: #ffecd1; }
+.spring-couplets { position: absolute; inset: 215px 14px auto; display: flex; justify-content: space-between; }
+.spring-couplets > span { writing-mode: vertical-rl; background: linear-gradient(90deg, #a91c2b, #c03b32); color: #ffe2a0; padding: 20px 11px; border: 1px solid #d5a257; outline: 1px solid rgb(192 59 50 / 15%); outline-offset: 3px; border-radius: 3px; font: 21px/1.3 "Songti SC", "STSong", serif; letter-spacing: .3em; box-shadow: 0 8px 20px -10px #8a241d; }
+.spring-blessing { position: absolute; bottom: 32px; right: 28px; width: 50px; height: 50px; transform: rotate(45deg); display: grid; place-items: center; color: #f6d38d; background: #b22b30; border: 3px double #dfb565; box-shadow: 0 0 0 4px rgb(178 43 48 / 10%); }
+.spring-blessing span { transform: rotate(-45deg); font: 30px "Songti SC", "STSong", serif; }
+[data-season="spring"] .season-particles span { color: #b78127; }
+[data-season="spring"] .hero .primary { background: #af2630; border-color: #af2630; }
+[data-season="spring"] .hero .primary:hover { background: #94202a; }
+[data-season="spring"] .download-toggle { background: #af2630; border-color: #c4544b; }
+[data-season="spring"] .hero .outline { border-color: #b32c33; color: #9d252c; background: rgb(255 248 228 / 80%); }
+[data-season="spring"] .workspace, [data-season="spring"] .guide { border-top-width: 4px; }
+[data-season="spring"] .download { background: radial-gradient(ellipse at 0% 100%, #f4ddad, transparent 65%), radial-gradient(ellipse at 100% 0%, #f9d0c2, transparent 65%), #fff4e5; }
+@media (max-width: 760px) {
+  .spring-couplets { display: none; }
+  .spring-blessing { width: 30px; height: 30px; bottom: 18px; right: 14px; border-width: 2px; opacity: .65; }
+  .spring-blessing span { font-size: 20px; }
+  [data-season="spring"] .season-banner.spring-greeting { gap: 12px; padding: 12px; }
+  .spring-greeting .spring-zodiac { font-size: 36px; }
+  .spring-greeting strong { font-size: 22px; }
+  .spring-greeting .spring-copy > span:last-child { font-size: 10px; }
+}
+
+/* Small animated edge scenes with open space between the characters. */
+[data-season] .nav, [data-season] .guide-nav {
+  border-bottom-color: var(--season-border);
+  background: linear-gradient(90deg, var(--season-wash), #fff 25%, #fff 75%, var(--season-wash));
+}
+[data-season] .button, [data-season] .download-split,
+[data-season] .hero-image-frame, [data-season] .image-trigger, [data-season] .guide-shot a { position: relative; }
+[data-season] .button.primary { background: var(--season-accent); border-color: var(--season-accent); }
+[data-season] .download-toggle { background: var(--season-accent); border-color: var(--season-border); }
+.season-ornaments, .spring-couplets { display: none; }
+.spring-blessing { width: 30px; height: 30px; opacity: .45; }
+.spring-blessing span { font-size: 20px; }
+.season-edge {
+  position: absolute;
+  top: -19px;
+  left: 6px;
+  right: 6px;
+  height: 24px;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.season-edge::before {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  right: 0;
+  height: 5px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, var(--season-glow) 25%, var(--season-wash) 65%, transparent);
+  opacity: .7;
+}
+.edge-runner, .edge-partner { position: absolute; bottom: 3px; font: 17px/1 sans-serif; }
+.edge-runner { left: 8%; }
+.edge-character { display: block; }
+.edge-partner { right: 8%; }
+[data-season] .nav > .season-edge, [data-season] .guide-nav > .season-edge {
+  top: auto;
+  bottom: -20px;
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, rgb(255 255 255 / 60%), transparent);
+}
+[data-season] .workspace-pair .image-trigger > .season-edge { top: 26px; }
+[data-season] .film-frame > .season-edge { top: 2px; left: 12px; right: 12px; }
+[data-season] .film-frame:has(video[controls]) > .season-edge { display: none; }
+[data-season] .button > .season-edge, [data-season] .download-split > .season-edge { top: -13px; left: 8px; right: 8px; height: 18px; }
+.button > .season-edge .edge-runner, .button > .season-edge .edge-partner,
+.download-split > .season-edge .edge-runner, .download-split > .season-edge .edge-partner { font-size: 11px; bottom: 2px; }
+[data-season="christmas"] .season-edge .edge-partner { color: #c3e3f2; }
+[data-season="spring"] .edge-partner::after { content: "✦"; position: absolute; top: -6px; right: -5px; font-size: 9px; color: #c9902c; opacity: .5; }
+[data-season="qingming"] .season-edge { opacity: .55; }
+@media (prefers-reduced-motion: no-preference) {
+  .edge-visible .edge-runner { animation: edge-travel 18s ease-in-out infinite alternate; }
+  .edge-visible .edge-character { animation: edge-hop 2.4s ease-in-out infinite; }
+  .edge-visible .edge-partner { animation: edge-rock 3.5s ease-in-out infinite; transform-origin: bottom; }
+  [data-season="spring"] .edge-visible .edge-partner { animation: firecracker-wiggle 7s ease-in-out infinite; }
+  [data-season="spring"] .edge-visible .edge-partner::after { animation: firecracker-spark 7s ease-out infinite; }
+  [data-season="spring"] .spring-zodiac { animation: edge-hop 2.4s ease-in-out infinite; }
+  [data-season="christmas"] .edge-visible .edge-partner { animation: edge-snow 5s ease-in-out infinite; }
+  @keyframes edge-travel { from { transform: translateX(0); } to { transform: translateX(58cqw); } }
+  @keyframes edge-hop { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-3px) rotate(4deg); } }
+  @keyframes edge-rock { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg) translateY(-2px); } }
+  @keyframes edge-snow { 0% { transform: translate(-10px, -5px) rotate(0); opacity: 0; } 25% { opacity: .8; } 100% { transform: translate(12px, 3px) rotate(90deg); opacity: 0; } }
+  @keyframes firecracker-wiggle { 0%, 70%, 100% { transform: rotate(0); } 77% { transform: rotate(-9deg); } 84% { transform: rotate(9deg); } 91% { transform: rotate(-5deg); } }
+  @keyframes firecracker-spark { 0%, 72%, 100% { opacity: 0; transform: scale(.5); } 80% { opacity: 1; transform: translate(3px, -2px) scale(1.25); } 93% { opacity: 0; transform: translate(5px, -5px) scale(.6); } }
+}
+@media (max-width: 640px) {
+  .edge-runner, .edge-partner { font-size: 14px; }
+  .season-edge { top: -16px; height: 21px; }
+  [data-season] .nav > .season-edge { bottom: -17px; }
+}
+
+/* Spring greeting: one large arrival, then a small companion at the screen edge. */
+html:has(.zodiac-welcome[open]) { overflow: hidden; }
+/* Only the fading card and title remain after close(). Never catch a swipe. */
+.zodiac-welcome[aria-busy] { display: block; z-index: 45; overflow: hidden; pointer-events: none; }
+.zodiac-welcome[aria-busy] :is(.zodiac-stage, .festival-effects) { visibility: hidden; }
+.zodiac-sprite { display: block; width: 100%; aspect-ratio: 1; background: url('/assets/spring-zodiac.webp') no-repeat; background-size: 400% 300%; clip-path: inset(1.2%); }
+.zodiac-welcome { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 36px; margin: 0; overflow: auto; color: #fff1cf; background: transparent; }
+.zodiac-welcome::backdrop { background: transparent; backdrop-filter: none; }
+.zodiac-celebration { position: absolute; z-index: 2; top: 28px; left: 50%; transform: translateX(-50%); margin: 0; white-space: nowrap; color: #ffe4a0; font-size: clamp(36px, 4.5vw, 64px); font-weight: 850; line-height: 1.3; letter-spacing: .12em; -webkit-text-stroke: 1px #a32b31; paint-order: stroke fill; text-shadow: 0 3px 0 #a32b31, 0 6px 20px #6b152a33; }
+.zodiac-accept { position: relative; display: block; width: 100%; min-height: 48px; margin: 18px 0 0; border: 1px solid #e6b863; border-radius: 12px; padding: 11px 20px; color: #7d2029; background: linear-gradient(110deg, #ffe9b2, #f4cc7b); box-shadow: inset 0 1px 0 #fff4d0, 0 4px 12px #50152225; font: inherit; font-size: 16px; font-weight: 700; letter-spacing: .12em; cursor: pointer; transition: box-shadow .2s, filter .2s; }
+.zodiac-accept:hover { filter: brightness(1.06); box-shadow: inset 0 1px 0 #fff4d0, 0 6px 18px #50152240; }
+.zodiac-accept:focus-visible, .zodiac-peek:focus-visible, .zodiac-hide:focus-visible { outline: 3px solid #e6ad48; outline-offset: 4px; }
+.zodiac-arrival { position: relative; z-index: 1; min-height: 100%; max-width: 1160px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+.zodiac-stage { position: relative; width: 100%; aspect-ratio: 1; isolation: isolate; }
+.zodiac-halo { position: absolute; inset: 3%; border-radius: 50%; background: radial-gradient(circle, #ffc66c44, #ffbd6520 40%, transparent 69%); }
+.zodiac-halo::after { content: ''; position: absolute; inset: 8%; border: 1px solid #ffdb9b33; border-radius: 50%; box-shadow: 0 0 0 20px #ffdb9b06, 0 0 0 65px #ffdb9b05; }
+.zodiac-traveller { position: absolute; inset: 5%; filter: drop-shadow(0 28px 24px #3e0c1940); }
+.zodiac-character { width: 100%; }
+.zodiac-crackers { position: absolute; bottom: 8%; right: 4%; display: grid; grid-template-columns: repeat(2, 20px); gap: 2px 3px; padding-top: 26px; transform: rotate(12deg); }
+.zodiac-crackers::before { content: ''; position: absolute; top: 12px; bottom: 10px; left: 50%; width: 2px; background: #d59e42; }
+.zodiac-cracker-knot { position: absolute; left: 9px; top: 3px; width: 23px; height: 14px; border: 3px solid #f6c354; border-radius: 50%; }
+.zodiac-fuse { position: absolute; right: 6px; top: -13px; height: 20px; width: 12px; border-right: 2px solid #e9c78b; border-radius: 50%; transform-origin: bottom; }
+.zodiac-fuse::after { content: ''; position: absolute; right: -4px; top: -3px; width: 6px; height: 6px; background: #fff3c0; border-radius: 50%; box-shadow: 0 0 6px 2px #ffc35a, -4px -4px 0 -1px #ffe2a7, 4px -5px 0 -2px #ffb154; opacity: 0; }
+.zodiac-cracker-pop { position: relative; width: 20px; height: 28px; transform: rotate(-22deg); }
+.zodiac-cracker-pop:nth-of-type(even) { transform: rotate(22deg); }
+.zodiac-cracker-body { position: absolute; inset: 0 3px; border-radius: 3px; background: linear-gradient(90deg, #c72f2d, #f35035 45%, #b61d2a); border-top: 4px solid #f5c557; border-bottom: 4px solid #e8a73e; box-shadow: 0 2px 5px #681a2040; }
+.zodiac-cracker-flash { position: absolute; inset: -5px; background: radial-gradient(circle, #fff8cb 0 10%, #ffd473 20%, #ff9d3a44 50%, transparent 70%); opacity: 0; }
+.zodiac-cracker-smoke { position: absolute; inset: -5px; border-radius: 50%; background: radial-gradient(circle, #fff2db60, transparent 65%); opacity: 0; }
+.zodiac-cracker-paper { position: absolute; top: 10px; left: 7px; width: 4px; height: 7px; background: #f54f3d; opacity: 0; }
+.zodiac-cracker-paper:nth-child(even) { background: #ffce77; width: 3px; }
+.zodiac-welcome-copy { position: relative; z-index: 1; isolation: isolate; padding: 55px 0; text-shadow: 0 1px 8px #470e2470; }
+.zodiac-welcome-copy::before { content: ''; position: absolute; z-index: -1; inset: 10px -32px; border-radius: 36px; background: linear-gradient(135deg, #a52b30, #781d2c); box-shadow: 0 0 45px 25px #741c2b55; pointer-events: none; }
+.zodiac-year { color: #f4cc8b; font-size: 18px; letter-spacing: .24em; margin: 0 0 20px; }
+.zodiac-welcome h2 { color: #ffe1a2; font-size: clamp(42px, 5.3vw, 76px); letter-spacing: -.035em; margin: 0 0 20px; line-height: 1.12; font-weight: 750; text-shadow: 0 4px 24px #43101c35; }
+.zodiac-wish { color: #fff3dc; font-size: clamp(17px, 2vw, 25px); margin: 0; line-height: 1.65; }
+.zodiac-signature { font-size: 13px; color: #edbcb0; margin: 18px 0 30px; }
+.zodiac-almanac { max-width: 450px; border-top: 1px solid #f2cb8540; padding-top: 22px; text-align: left; }
+.zodiac-calendar-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 14px; }
+.zodiac-calendar-date > span:first-child { font-size: 12px; color: #eac9b6; }
+.zodiac-calendar-date strong { font-size: 25px; font-weight: 650; color: #ffe7b0; }
+.zodiac-lunar-year { width: 100%; color: #efc9ac; font-size: 13px; letter-spacing: .06em; }
+.zodiac-fortunes { margin-top: 18px; display: grid; gap: 9px; }
+.zodiac-fortune { display: flex; gap: 12px; align-items: center; margin: 0; font-size: 14px; line-height: 1.6; }
+.zodiac-fortune b { display: inline-grid; place-items: center; flex-shrink: 0; width: 26px; height: 26px; border: 1px solid currentColor; border-radius: 7px; font-size: 14px; }
+.zodiac-yi { color: #ffe08a; }
+.zodiac-ji { color: #f7b7c5; }
+.zodiac-calendar-note { display: block; margin-top: 14px; color: #deb0a5; font-size: 10px; letter-spacing: .12em; }
+.zodiac-sparks { position: absolute; inset: 0; }
+.zodiac-sparks i { position: absolute; top: 50%; left: 50%; width: 4px; height: 12px; background: #ffe1a0; border-radius: 50%; opacity: 0; }
+.zodiac-dock { position: fixed; right: 0; top: 58%; width: 104px; z-index: 45; }
+.zodiac-dock[hidden] { display: none; }
+.zodiac-peek { position: relative; display: block; width: 130px; border: 0; padding: 0; background: transparent; cursor: pointer; transform: translateX(25px) rotate(-12deg); transition: transform .35s ease; }
+.zodiac-peek:hover, .zodiac-peek:focus-visible { transform: translateX(-15px) rotate(-5deg); }
+.zodiac-peek .zodiac-sprite { filter: drop-shadow(0 7px 8px #7d251e25); }
+.zodiac-peek-label { position: absolute; right: 25px; bottom: -18px; white-space: nowrap; border: 1px solid #e0ad65; padding: 5px 9px; border-radius: 12px; font-size: 11px; color: #9f2d2c; background: #fff1d8; opacity: 0; transition: opacity .2s; transform: rotate(12deg); }
+.zodiac-peek:hover .zodiac-peek-label, .zodiac-peek:focus-visible .zodiac-peek-label { opacity: 1; }
+.zodiac-hide { position: absolute; top: -8px; left: 12px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid #d7b58c; color: #852c2a; background: #fff8ed; font: 17px/1 sans-serif; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  .zodiac-welcome[open] { animation: zodiac-reveal .45s both; }
+  .zodiac-welcome[open] .zodiac-traveller { animation: zodiac-walk 2.2s cubic-bezier(.2,.8,.25,1) both; }
+  .zodiac-welcome[open] .zodiac-character { animation: zodiac-step .7s ease-in-out 3; }
+  .zodiac-welcome[open] .zodiac-welcome-copy { animation: zodiac-copy .8s .8s both; }
+  .zodiac-welcome[open] .zodiac-sparks i { animation: zodiac-spark 1.2s var(--spark-delay) 2 both; }
+  .zodiac-welcome[open] .zodiac-fuse { animation: zodiac-fuse-burn 6s linear infinite; }
+  .zodiac-welcome[open] .zodiac-fuse::after { animation: zodiac-fuse-spark 6s linear infinite; }
+  .zodiac-welcome[open] .zodiac-cracker-body { animation: zodiac-cracker-pop 6s var(--pop-delay) linear infinite; }
+  .zodiac-welcome[open] .zodiac-cracker-flash { animation: zodiac-cracker-flash 6s var(--pop-delay) linear infinite; }
+  .zodiac-welcome[open] .zodiac-cracker-smoke { animation: zodiac-cracker-smoke 6s var(--pop-delay) ease-out infinite; }
+  .zodiac-welcome[open] .zodiac-cracker-paper { animation: zodiac-paper 6s var(--pop-delay) ease-out infinite; }
+  .zodiac-welcome[data-motion='scurry'] .zodiac-traveller { animation-name: zodiac-scurry; animation-duration: 1.5s; }
+  .zodiac-welcome[data-motion='scurry'] .zodiac-character { animation-duration: .2s; animation-iteration-count: 7; }
+  .zodiac-welcome[data-motion='stride'] .zodiac-character { animation-duration: 1s; animation-iteration-count: 2; }
+  .zodiac-welcome[data-motion='pounce'] .zodiac-traveller { animation-name: zodiac-pounce; animation-duration: 1.8s; }
+  .zodiac-welcome[data-motion='hop'] .zodiac-traveller { animation-name: zodiac-hop; animation-duration: 2s; }
+  .zodiac-welcome[data-motion='soar'] .zodiac-traveller { animation-name: zodiac-soar; animation-duration: 2.7s; }
+  .zodiac-welcome[data-motion='soar'] .zodiac-character { animation: zodiac-float 3s 2.7s ease-in-out infinite; }
+  .zodiac-welcome[data-motion='glide'] .zodiac-traveller { animation-name: zodiac-glide; animation-duration: 2.5s; }
+  .zodiac-welcome[data-motion='glide'] .zodiac-character { animation: zodiac-sway .7s ease-in-out 4; }
+  .zodiac-welcome[data-motion='gallop'] .zodiac-traveller { animation-name: zodiac-gallop; animation-duration: 2s; }
+  .zodiac-welcome[data-motion='gallop'] .zodiac-character { animation: zodiac-gait .3s ease-in-out 7; }
+  .zodiac-welcome[data-motion='swing'] .zodiac-traveller { animation-name: zodiac-swing; animation-duration: 2.2s; }
+  .zodiac-welcome[data-motion='flutter'] .zodiac-traveller { animation-name: zodiac-flutter; animation-duration: 2s; }
+  .zodiac-welcome[data-motion='bound'] .zodiac-traveller { animation-name: zodiac-bound; animation-duration: 2.1s; }
+  .zodiac-welcome[data-motion='waddle'] .zodiac-character { animation: zodiac-sway .6s ease-in-out 4; }
+  .zodiac-dock .zodiac-sprite { animation: zodiac-peeking 9s ease-in-out infinite; }
+}
+@keyframes zodiac-reveal { from { opacity: 0; } to { opacity: 1; } }
+@keyframes zodiac-copy { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: none; } }
+@keyframes zodiac-walk { from { transform: translateX(-90vw) scale(.75); } to { transform: none; } }
+@keyframes zodiac-step { 0%,100% { transform: rotate(0); } 25% { transform: translateY(-7px) rotate(-3deg); } 75% { transform: translateY(-5px) rotate(3deg); } }
+@keyframes zodiac-scurry { 0% { transform: translateX(-90vw) scale(.4); } 70% { transform: translateX(25px) scale(1.05); } 100% { transform: none; } }
+@keyframes zodiac-pounce { 0% { transform: translate(-75vw,40vh) scale(.55); } 55% { transform: translate(-8vw,-12vh) scale(1.12) rotate(-7deg); } 80% { transform: translateY(10px) scale(1.04,.95); } 100% { transform: none; } }
+@keyframes zodiac-hop { 0% { transform: translate(-75vw,10vh) scale(.6); } 30% { transform: translate(-40vw,-18vh) scale(.75); } 55% { transform: translate(-25vw,0) scale(.85); } 78% { transform: translate(-8vw,-12vh); } 100% { transform: none; } }
+@keyframes zodiac-soar { 0% { transform: translate(75vw,-55vh) scale(.25) rotate(-24deg); } 45% { transform: translate(-12vw,-12vh) scale(.7) rotate(12deg); } 75% { transform: translate(4vw,3vh) scale(1.08) rotate(-5deg); } 100% { transform: none; } }
+@keyframes zodiac-glide { 0% { transform: translate(-80vw,10vh) rotate(12deg); } 45% { transform: translate(-25vw,-4vh) rotate(-8deg); } 75% { transform: translate(-8vw,3vh) rotate(5deg); } 100% { transform: none; } }
+@keyframes zodiac-gallop { 0% { transform: translate(-100vw,8vh) scale(.5) rotate(-10deg); } 70% { transform: translate(-7vw,-3vh) scale(.96) rotate(-4deg); } 87% { transform: translate(2vw,0) scale(1.03); } 100% { transform: none; } }
+@keyframes zodiac-gait { 0%,100% { transform: translateY(0) rotate(1deg); } 50% { transform: translateY(-24px) rotate(-5deg); } }
+@keyframes zodiac-swing { 0% { transform: translate(-60vw,-70vh) rotate(-35deg); } 55% { transform: translate(7vw,4vh) rotate(15deg); } 80% { transform: translate(-3vw,-3vh) rotate(-6deg); } 100% { transform: none; } }
+@keyframes zodiac-flutter { 0% { transform: translate(-60vw,-25vh) scale(.5) rotate(-15deg); } 40% { transform: translate(-20vw,-10vh) rotate(8deg); } 70% { transform: translate(-6vw,-16vh) rotate(-5deg); } 100% { transform: none; } }
+@keyframes zodiac-bound { 0% { transform: translate(-85vw,8vh) scale(.5); } 40% { transform: translate(-35vw,-15vh) scale(.8) rotate(-8deg); } 65% { transform: translate(-17vw,1vh) rotate(4deg); } 83% { transform: translate(-5vw,-5vh); } 100% { transform: none; } }
+@keyframes zodiac-sway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) translateY(-5px); } }
+@keyframes zodiac-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes zodiac-spark { 0% { opacity: 0; transform: rotate(var(--spark-angle)) translateY(-40px) scale(.2); } 25% { opacity: .85; } 100% { opacity: 0; transform: rotate(var(--spark-angle)) translateY(-245px) scale(.4); } }
+@keyframes zodiac-peeking { 0%,60%,100% { transform: translateX(0); } 68%,78% { transform: translateX(-12px) rotate(-3deg); } }
+@media (max-width: 700px) {
+  .zodiac-welcome { padding: 124px 24px 28px; }
+  .zodiac-celebration { top: 66px; font-size: 36px; }
+  .zodiac-accept { min-height: 46px; margin-top: 14px; font-size: 15px; }
+  .zodiac-arrival { display: flex; flex-direction: column; justify-content: center; gap: 0; max-width: 440px; }
+  .zodiac-stage { width: min(64vw, 280px); flex-shrink: 0; }
+  .zodiac-welcome-copy { padding: 8px 0; width: 100%; text-align: center; }
+  .zodiac-welcome-copy::before { inset: -12px -8px; border-radius: 24px; box-shadow: 0 0 22px 8px #741c2b44; }
+  .zodiac-year { font-size: 13px; margin-bottom: 10px; }
+  .zodiac-welcome h2 { font-size: 40px; margin-bottom: 12px; }
+  .zodiac-wish { font-size: 16px; }
+  .zodiac-signature { margin: 10px 0 17px; font-size: 11px; }
+  .zodiac-almanac { padding: 15px 10px 0; margin: auto; }
+  .zodiac-calendar-date { gap: 7px 10px; }
+  .zodiac-calendar-date strong { font-size: 21px; }
+  .zodiac-lunar-year { font-size: 12px; }
+  .zodiac-fortunes { margin-top: 12px; gap: 7px; }
+  .zodiac-fortune { font-size: 12px; }
+  .zodiac-calendar-note { margin-top: 10px; }
+  .zodiac-dock { width: 64px; top: 65%; }
+  .zodiac-peek { width: 86px; transform: translateX(17px) rotate(-12deg); }
+  .zodiac-hide { left: 0; width: 23px; height: 23px; }
+}
+.zodiac-dock { overflow: clip; padding: 12px 0 27px 12px; width: 116px; }
+.zodiac-hide { top: 4px; }
+@media (max-width: 700px) { .zodiac-dock { width: 76px; } .zodiac-hide { left: 10px; } }
+@keyframes zodiac-fuse-burn { 0% { transform: scaleY(1); opacity: 1; } 24% { transform: scaleY(.1); opacity: 1; } 25%,90% { transform: scaleY(.1); opacity: 0; } 91%,100% { transform: scaleY(1); opacity: 1; } }
+@keyframes zodiac-fuse-spark { 0%,4%,8%,12%,16%,20%,24% { opacity: 1; transform: scale(1); } 2%,6%,10%,14%,18%,22% { opacity: .6; transform: scale(.65); } 25%,100% { opacity: 0; } }
+@keyframes zodiac-cracker-pop { 0% { opacity: 1; transform: none; } 2% { opacity: 0; transform: scale(1.15); } 3%,83% { opacity: 0; } 86%,100% { opacity: 1; transform: none; } }
+@keyframes zodiac-cracker-flash { 0% { opacity: 0; transform: scale(.3); } 1.5% { opacity: .95; transform: scale(1.3); } 6%,100% { opacity: 0; transform: scale(2); } }
+@keyframes zodiac-cracker-smoke { 0%,2% { opacity: 0; transform: scale(.5); } 5% { opacity: .5; } 18%,100% { opacity: 0; transform: translateY(-25px) scale(2.5); } }
+@keyframes zodiac-paper { 0% { opacity: 0; transform: none; } 2% { opacity: 1; } 15% { opacity: .8; transform: translate(var(--paper-x), var(--paper-y)) rotate(var(--paper-turn)); } 22%,100% { opacity: 0; transform: translate(var(--paper-x), calc(var(--paper-y) + 28px)) rotate(var(--paper-turn)); } }
+@media (max-width: 700px) {
+  .zodiac-crackers { transform: rotate(12deg) scale(.65); transform-origin: bottom right; bottom: 7%; right: 0; }
+}
+
+/* A compact New Year greeting card, with an opaque festive plaque. */
+.zodiac-celebration { top: 22px; padding: 10px 30px 13px; border: 2px solid #e7c27c; border-radius: 15px; background: linear-gradient(130deg, #b92f2b, #8e1e2c); box-shadow: inset 0 0 0 5px #9a252b, inset 0 0 0 6px #efcd8c70, 0 8px 25px #59142230; color: #ffe7ac; font-size: clamp(34px, 3.5vw, 50px); line-height: 1.2; letter-spacing: .1em; -webkit-text-stroke: 0; text-shadow: 0 2px 0 #79202b; }
+.zodiac-celebration::before, .zodiac-celebration::after { content: '✦'; position: absolute; top: 50%; transform: translateY(-50%); color: #eac57b; font-size: 21px; text-shadow: 0 1px 4px #751a28; }
+.zodiac-celebration::before { left: -30px; }
+.zodiac-celebration::after { right: -30px; }
+.zodiac-arrival { max-width: 1080px; grid-template-columns: 1.08fr 1fr; gap: 36px; padding-top: 45px; }
+.zodiac-welcome-copy { padding: 30px 32px 22px; border: 1px solid #dcb477; border-radius: 26px; background: radial-gradient(ellipse at 100% 0, #c34b32, transparent 68%), linear-gradient(145deg, #a6292e, #7f1c29); box-shadow: inset 0 0 0 6px #8f222c, inset 0 0 0 7px #eac47b55, 0 15px 45px #59182730; text-shadow: none; }
+.zodiac-welcome-copy::before { inset: 13px; border-radius: 15px; background: none; border: 1px solid #e8c47a33; box-shadow: none; }
+.zodiac-copy-ornament { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; z-index: -1; }
+.zodiac-cloud { position: absolute; width: 220px; top: 34px; right: -12px; color: #edc279; opacity: .2; }
+.zodiac-cloud svg { display: block; width: 100%; }
+.zodiac-fu-seal { position: absolute; right: 30px; top: 27px; width: 45px; height: 45px; display: grid; place-items: center; border: 1px solid #e8bf6b; outline: 1px solid #e8bf6b66; outline-offset: 3px; border-radius: 8px; transform: rotate(10deg); color: #f5ce82; background: #8d2328; font: 700 29px/1 'Songti SC', 'SimSun', serif; }
+.zodiac-year { display: inline-block; max-width: calc(100% - 65px); padding: 5px 10px; border: 1px solid #f2cb8055; border-radius: 6px; color: #ffdda0; font-size: 13px; letter-spacing: .18em; margin: 0 0 16px; }
+.zodiac-welcome h2 { font-size: clamp(40px, 4.2vw, 60px); margin-bottom: 15px; line-height: 1.16; }
+.zodiac-wish { font-size: clamp(16px, 1.65vw, 22px); }
+.zodiac-signature { margin: 12px 0 20px; font-size: 12px; color: #ffd9be; }
+.zodiac-almanac { max-width: none; border: 1px solid #e2bb79; border-radius: 14px; padding: 17px 18px 13px; background: #fff0d2; box-shadow: 0 3px 0 #65152522; }
+.zodiac-calendar-date { gap: 7px 12px; }
+.zodiac-calendar-date > span:first-child { color: #8c493b; font-size: 12px; }
+.zodiac-calendar-date strong { color: #8c242a; font-size: 26px; }
+.zodiac-lunar-year { color: #98624c; font-size: 12px; }
+.zodiac-fortunes { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px; padding-top: 13px; border-top: 1px solid #d7b78188; }
+.zodiac-fortune { align-items: start; gap: 8px; font-size: 12px; }
+.zodiac-fortune span { padding-top: 3px; word-break: keep-all; }
+.zodiac-fortune b { width: 24px; height: 24px; border: none; color: #fff5d9; border-radius: 5px; }
+.zodiac-yi { color: #a52d29; }
+.zodiac-yi b { background: #b4352e; }
+.zodiac-ji { color: #50535b; }
+.zodiac-ji b { background: #555861; }
+.zodiac-calendar-note { margin-top: 12px; text-align: right; color: #9b765e; font-size: 9px; }
+.zodiac-card-blessing { margin: 17px 0 0; padding-top: 2px; color: #f1ca8b; text-align: center; font-size: 12px; letter-spacing: .15em; }
+@media (max-width: 700px) {
+  .zodiac-welcome { padding: 128px 22px 28px; }
+  .zodiac-celebration { top: 64px; padding: 8px 20px 10px; font-size: 32px; }
+  .zodiac-arrival { padding-top: 0; gap: 4px; }
+  .zodiac-stage { width: min(49vw, 210px); }
+  .zodiac-welcome-copy { padding: 23px 20px 18px; text-align: left; }
+  .zodiac-welcome-copy::before { inset: 10px; border-radius: 16px; box-shadow: none; }
+  .zodiac-fu-seal { width: 34px; height: 34px; top: 23px; right: 25px; font-size: 24px; }
+  .zodiac-cloud { width: 160px; top: 33px; }
+  .zodiac-year { font-size: 11px; margin-bottom: 12px; padding: 4px 8px; }
+  .zodiac-welcome h2 { font-size: 36px; margin-bottom: 10px; }
+  .zodiac-wish { font-size: 14px; }
+  .zodiac-signature { margin: 10px 0 15px; font-size: 11px; }
+  .zodiac-almanac { padding: 13px 12px 10px; }
+  .zodiac-calendar-date strong { font-size: 22px; }
+  .zodiac-calendar-date > span:first-child { font-size: 11px; }
+  .zodiac-fortunes { gap: 7px; margin-top: 11px; padding-top: 10px; }
+  .zodiac-fortune { font-size: 11px; gap: 6px; text-wrap: balance; }
+  .zodiac-fortune b { width: 22px; height: 22px; }
+  .zodiac-card-blessing { margin-top: 13px; font-size: 10px; letter-spacing: .1em; }
+}
+
+.zodiac-celebration-letter { position: relative; z-index: 1; display: inline-block; transform-origin: 50% 85%; }
+.zodiac-celebration-sheen { position: absolute; inset: 6px; overflow: hidden; border-radius: 9px; pointer-events: none; }
+.zodiac-celebration-sheen::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 25%, #ffe9b52b 48%, #fff6d64d 50%, transparent 74%); transform: translateX(-140%); }
+@media (prefers-reduced-motion: no-preference) {
+  .zodiac-welcome[open] .zodiac-celebration-letter { animation: zodiac-letter-arrive .65s calc(.15s + var(--letter-delay)) both, zodiac-letter-dance 4.8s calc(2s + var(--letter-delay)) ease-in-out infinite; }
+  .zodiac-welcome[open] .zodiac-celebration-sheen::after { animation: zodiac-plaque-sheen 4.8s 2s ease-in-out infinite; }
+  .zodiac-welcome[open] .zodiac-celebration::before, .zodiac-welcome[open] .zodiac-celebration::after { animation: zodiac-plaque-star 4.8s 2s ease-in-out infinite; }
+  .zodiac-welcome[open] .zodiac-celebration::after { animation-delay: 2.4s; }
+}
+@keyframes zodiac-letter-arrive { 0% { opacity: 0; transform: translateY(16px) scale(.65) rotate(-8deg); } 60% { opacity: 1; transform: translateY(-5px) scale(1.08) rotate(2deg); } 80% { transform: translateY(2px) scale(.98); } 100% { opacity: 1; transform: none; } }
+@keyframes zodiac-letter-dance { 0%,22%,100% { transform: none; text-shadow: 0 2px 0 #79202b; } 7% { transform: translateY(-6px) rotate(-3deg) scale(1.06); text-shadow: 0 2px 0 #79202b, 0 0 13px #ffdc7f99; } 14% { transform: translateY(1px) rotate(2deg); } }
+@keyframes zodiac-plaque-sheen { 0%,4% { transform: translateX(-140%); } 34%,100% { transform: translateX(140%); } }
+@keyframes zodiac-plaque-star { 0%,28%,100% { transform: translateY(-50%) rotate(0) scale(1); opacity: 1; } 12% { transform: translateY(-50%) rotate(70deg) scale(1.35); opacity: .8; text-shadow: 0 0 14px #ffdb7d; } }
+
+/* Spring-only downloads: cream paper cards and a red / gold system match. */
+[data-season='spring'] .download-meta .repo-link { color: #9d252d; border-color: #dcb16b; background: #fff6df; box-shadow: inset 0 0 0 3px #fffaf0, 0 3px 10px #a2472410; }
+[data-season='spring'] .download-meta .repo-link:hover { color: #7d1d28; border-color: #ba822f; background: #ffe9b8; }
+[data-season='spring'] .system-match-note, [data-season='spring'] .system-match-confirmation { color: #8d5840; }
+[data-season='spring'] .system-match-confirmation svg, [data-season='spring'] .system-match-confirmation strong { color: #a52730; }
+[data-season='spring'] .download-card { border: 1px solid #e4c794; background: radial-gradient(ellipse at 100% 0, #fbe7bb80, transparent 65%), #fff9ec; color: #74252b; box-shadow: 0 5px 18px #ab613a0a; }
+[data-season='spring'] .download-card small { color: #946d52; }
+[data-season='spring'] .download-card > svg:first-child, [data-season='spring'] .download-card .arrow { color: #a63032; }
+[data-season='spring'] .download-card:not(.matched)::after { content: '✦'; position: absolute; right: 22px; bottom: 17px; color: #cd9d4f; font-size: 20px; pointer-events: none; }
+[data-season='spring'] .download-card:not(.matched):hover { border-color: #c79347; box-shadow: inset 0 0 0 1px #dab578, 0 8px 20px #aa543015; }
+[data-season='spring'] .download-card.matched, [data-season='spring'] .download-card.matched:hover { color: #fff0c7; border-color: #d3a34f; background: radial-gradient(ellipse at 100% 0, #cd5637, transparent 70%), linear-gradient(135deg, #b43130, #8c202e); box-shadow: inset 0 0 0 2px #e4b864, 0 9px 24px #9f283025; }
+[data-season='spring'] .download-card.matched::before { background: radial-gradient(180px circle at var(--glow-x, 75%) var(--glow-y, 15%), #ffcf6a44, transparent 80%); }
+[data-season='spring'] .download-card.matched::after { background: conic-gradient(from var(--match-angle), #ca923e 0deg, #ffe9ad 80deg, #fff9df 110deg, #e8bb64 145deg, #bd8036 210deg, #ffdf92); }
+[data-season='spring'] .download-card.matched > svg:first-child { color: #ffe4a0; }
+[data-season='spring'] .download-card.matched small { color: #f5d2b3; }
+[data-season='spring'] .download-card.matched .matched-badge { color: #8c252b; border: 1px solid #edc87e; background: #ffe7ac; box-shadow: 0 2px 8px #6e182022; }
+
+/* Three solar holidays share interactions, with distinct illustrations and palettes. */
+[data-season='christmas'] { --festival-ink: #23543d; --festival-dark: #123d2e; --festival-card: #2e694b; --festival-paper: #fff8e9; --festival-gold: #dfbf80; --festival-glow: #cfb46c; --festival-light: #ffe9bc; --festival-symbol: '❄'; }
+[data-season='newyear'] { --festival-ink: #294e79; --festival-dark: #1c2d4e; --festival-card: #385e87; --festival-paper: #fff8e9; --festival-gold: #d8b67a; --festival-glow: #cdb57c; --festival-light: #ffe7b4; --festival-symbol: '✦'; }
+[data-season='national'] { --festival-ink: #a52a30; --festival-dark: #801d2d; --festival-card: #c24632; --festival-paper: #fff5df; --festival-gold: #e3b65e; --festival-glow: #e8b150; --festival-light: #ffe6a0; --festival-symbol: '★'; }
+.festival-welcome .zodiac-celebration { background: linear-gradient(130deg, var(--festival-card), var(--festival-dark)); color: var(--festival-light); border-color: var(--festival-gold); box-shadow: inset 0 0 0 5px var(--festival-ink), inset 0 0 0 6px #efcd8c70, 0 8px 25px #1d182b26; text-shadow: 0 2px 0 var(--festival-dark); }
+.festival-welcome .zodiac-welcome-copy { background: radial-gradient(ellipse at 100% 0, var(--festival-card), transparent 72%), var(--festival-dark); border-color: var(--festival-gold); box-shadow: inset 0 0 0 6px var(--festival-dark), inset 0 0 0 7px #eac47b55, 0 15px 45px #1a192c30; }
+.festival-heading-line { display: block; }
+.festival-welcome h2 { font-size: clamp(35px, 3.2vw, 48px); line-height: 1.28; margin-bottom: 16px; }
+.festival-welcome .zodiac-wish { max-width: 350px; font-size: 17px; line-height: 1.75; }
+.festival-seal { position: absolute; top: 27px; right: 28px; display: grid; place-items: center; width: 42px; height: 42px; color: var(--festival-light); border: 1px solid var(--festival-gold); border-radius: 50%; font-size: 24px; }
+.festival-welcome .zodiac-year { padding-right: 12px; }
+.festival-welcome .zodiac-halo { background: radial-gradient(circle, color-mix(in srgb, var(--festival-glow) 35%, transparent), transparent 70%); }
+.festival-art { display: block; width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 22px 18px #321a2726); }
+.festival-stage > .festival-art { position: absolute; top: 2%; left: 2%; width: 96%; height: 96%; }
+.festival-dock .festival-art { filter: drop-shadow(0 5px 7px #321a2726); }
+.festival-calendar { background: var(--festival-paper); }
+.festival-date-row { display: flex; align-items: center; gap: 19px; }
+.festival-day { font-size: 36px; line-height: 1.2; letter-spacing: -.05em; color: var(--festival-ink); }
+.festival-date-row > div { padding-left: 16px; border-left: 1px solid #d7b78188; }
+.festival-date-row > div > span { display: block; color: #85684c; font-size: 11px; }
+.festival-date-row > div > strong { display: block; color: var(--festival-ink); font-size: 17px; margin-top: 4px; }
+.festival-note { border-top: 1px solid #d7b78188; padding-top: 12px; margin: 13px 0 0; color: #7f6753; font-size: 12px; line-height: 1.7; }
+.festival-effects { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.festival-effects > span { position: absolute; left: var(--particle-left); top: -25px; color: var(--festival-light); font-size: 18px; opacity: 0; }
+.festival-confetti > span { width: 7px; height: 13px; background: #eac270; border-radius: 2px; }
+.festival-confetti > span:nth-child(3n) { background: #c5665c; }
+.festival-confetti > span:nth-child(3n+1) { background: #a7c4d9; width: 5px; height: 9px; }
+[data-season='christmas'] .festival-welcome .zodiac-year::before { content: '✦ '; color: #e6bb6e; }
+[data-season='national'] .festival-seal { font-family: 'Songti SC', serif; border-radius: 8px; transform: rotate(10deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .festival-welcome[open] .festival-stage > .festival-art { animation: festival-arrive .9s .1s both, festival-float 5s 1.2s ease-in-out infinite; }
+  [data-season='christmas'] .festival-welcome[open] .festival-stage > .festival-art { animation-name: festival-gift-arrive, festival-float; }
+  [data-season='national'] .festival-welcome[open] .festival-stage > .festival-art { animation-name: festival-lantern-arrive, festival-float; transform-origin: top center; }
+  .festival-welcome[open] .festival-effects > span { animation: festival-fall var(--particle-duration) var(--particle-delay) linear infinite; }
+  .festival-dock .festival-art { animation: zodiac-peeking 9s ease-in-out infinite; }
+}
+@keyframes festival-arrive { 0% { transform: translateY(65px) rotate(-8deg) scale(.65); opacity: 0; } 65% { transform: translateY(-10px) rotate(3deg) scale(1.04); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes festival-gift-arrive { 0% { transform: translateX(-65vw) rotate(-12deg); opacity: 0; } 75% { transform: translateX(15px) rotate(4deg); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes festival-lantern-arrive { 0% { transform: translateY(-70vh) rotate(-10deg); opacity: 0; } 65% { transform: translateY(12px) rotate(5deg); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes festival-float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-10px) rotate(1deg); } }
+@keyframes festival-fall { 0% { opacity: 0; transform: translateY(-20px) rotate(0deg); } 8% { opacity: .8; } 85% { opacity: .7; } 100% { opacity: 0; transform: translateY(105vh) rotate(var(--particle-turn)); } }
+
+/* Holiday download treatments are entirely scoped to the active festival. */
+:is([data-season='christmas'], [data-season='newyear'], [data-season='national']) .download-meta .repo-link { color: var(--festival-ink); border-color: var(--festival-gold); background: var(--festival-paper); box-shadow: 0 3px 10px #48371c10; }
+:is([data-season='christmas'], [data-season='newyear'], [data-season='national']) .download-meta .repo-link:hover { background: #ffebc5; border-color: var(--festival-ink); }
+:is([data-season='christmas'], [data-season='newyear'], [data-season='national']) :is(.system-match-note, .system-match-confirmation, .system-match-confirmation strong, .system-match-confirmation svg) { color: var(--festival-ink); }
+:is([data-season='christmas'], [data-season='newyear'], [data-season='national']) .download-card { color: var(--festival-ink); border: 1px solid var(--festival-gold); background: radial-gradient(ellipse at 100% 0, #fce8c180, transparent 65%), var(--festival-paper); box-shadow: 0 5px 18px #5641240a; }
+:is([data-season='christmas'], [data-season='newyear'], [data-season='national']) .download-card small { color: #876a51; }
+:is([data-season='christmas'], [data-season='newyear'], [data-season='national']) .download-card .arrow { color: var(--festival-ink); }
+:is([data-season='christmas'], [data-season='newyear'], [data-season='national']) .download-card:not(.matched)::after { content: var(--festival-symbol); position: absolute; right: 22px; bottom: 17px; color: var(--festival-gold); font-size: 21px; }
+:is([data-season='christmas'], [data-season='newyear'], [data-season='national']) .download-card:hover { box-shadow: inset 0 0 0 1px var(--festival-gold), 0 8px 20px #53432315; }
+:is([data-season='christmas'], [data-season='newyear'], [data-season='national']) .download-card.matched { color: var(--festival-light); border-color: var(--festival-gold); background: radial-gradient(ellipse at 100% 0, var(--festival-card), transparent 70%), var(--festival-dark); box-shadow: inset 0 0 0 2px var(--festival-gold), 0 9px 24px #372b2725; }
+:is([data-season='christmas'], [data-season='newyear'], [data-season='national']) .download-card.matched::before { background: radial-gradient(180px circle at var(--glow-x, 75%) var(--glow-y, 15%), #ffcf6a33, transparent 80%); }
+:is([data-season='christmas'], [data-season='newyear'], [data-season='national']) .download-card.matched::after { background: conic-gradient(from var(--match-angle), #ba914d, #ffe9ad 80deg, #fff9df 110deg, #d4ae67 145deg, #b58444 210deg, #ffdf92); }
+:is([data-season='christmas'], [data-season='newyear'], [data-season='national']) .download-card.matched small { color: #eedac0; }
+:is([data-season='christmas'], [data-season='newyear'], [data-season='national']) .download-card.matched .matched-badge { color: var(--festival-dark); border-color: var(--festival-gold); background: var(--festival-light); }
+@media (max-width: 700px) {
+  .festival-welcome h2 { font-size: 30px; }
+  .festival-welcome .zodiac-wish { font-size: 13px; }
+  .festival-seal { width: 34px; height: 34px; right: 24px; top: 22px; font-size: 22px; }
+  .festival-day { font-size: 29px; }
+  .festival-date-row { gap: 13px; }
+  .festival-date-row > div { padding-left: 12px; }
+  .festival-note { font-size: 11px; }
+  .festival-effects > span:nth-child(n+10) { display: none; }
+}
+
+/* Keep the video and product visible, with just one foreground greeting. */
+.zodiac-fireworks { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+[data-season] .guide-hero { position: relative; }
+:is(.hero, .guide-hero) > .zodiac-fireworks { height: min(100%, 440px); opacity: .85; }
+body:has(.zodiac-welcome[open]) :is(.hero-copy, .hero-video-toggle, .season-scene, .season-edge, .guide-hero > *) {
+  opacity: 0 !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-season] :is(.hero-copy, .hero-video-toggle, .season-scene, .season-edge, .guide-hero > *) {
+    transition: opacity .4s ease;
+  }
+}
+@media (min-width: 701px) {
+  .zodiac-celebration { top: 76px; }
+  .zodiac-arrival { padding-top: clamp(122px, 10vw, 145px); }
+}
+@media (max-width: 700px) {
+  .zodiac-celebration { top: 98px; font-size: clamp(25px, 7.4vw, 32px); }
+  .zodiac-welcome { padding-top: 160px; }
+  .zodiac-stage { width: clamp(108px, min(49vw, 23dvh, 100dvh - 626px), 210px); }
+}
+@media (max-height: 760px) {
+  .zodiac-welcome { padding-bottom: 12px; }
+  .zodiac-welcome-copy { padding-block: 20px 16px; }
+  .zodiac-signature { margin: 8px 0 12px; }
+  .zodiac-card-blessing, .zodiac-accept { margin-top: 10px; }
+  .zodiac-almanac { padding-block: 12px; }
+}
+
+.festival-welcome .zodiac-wish { text-wrap: balance; }
+.festival-welcome .zodiac-accept { color: var(--festival-dark); }
+:is([data-season="newyear"], [data-season="national"], [data-season="christmas"]) .hero .outline {
+  color: var(--festival-ink);
+  border-color: var(--festival-ink);
+  background: var(--festival-paper);
+}
+:is([data-season="newyear"], [data-season="national"], [data-season="christmas"]) .hero .outline:hover {
+  background: var(--festival-ink);
+  color: white;
+}
+@media (min-width: 701px) and (max-width: 740px) {
+  .zodiac-celebration { top: 98px; }
+  .zodiac-arrival { padding-top: 146px; }
+}
+@media (max-width: 700px) and (max-height: 760px) {
+  body:has(.zodiac-welcome[open]) :is(.nav-links, .guide-nav-actions) { opacity: 0; }
+  .zodiac-celebration { top: 51px; }
+  .zodiac-welcome { padding: 112px 14px 10px; }
+  .zodiac-stage { width: clamp(104px, min(45vw, 100dvh - 556px), 165px); }
+  .zodiac-crackers { right: -20px; transform: rotate(12deg) scale(.48); }
+}
+@media (max-width: 700px) and (max-height: 635px) {
+  .zodiac-signature, .zodiac-card-blessing { display: none; }
+  .zodiac-almanac { margin-top: 10px; padding-block: 9px; }
+  .zodiac-welcome h2 { font-size: 28px; margin-bottom: 6px; }
+  .festival-welcome h2 { font-size: 24px; }
+  .zodiac-calendar-note { margin-top: 6px; }
+  .zodiac-fortunes { margin-top: 7px; padding-top: 6px; }
+  .zodiac-year { margin-bottom: 7px; }
+  .zodiac-welcome-copy { padding-inline: 16px; }
+  .zodiac-almanac { padding-inline: 9px; }
+}
+
+/* Portrait tablets have room to keep the illustration and almanac at reading size. */
+@media (min-width: 701px) and (max-width: 1100px) and (max-aspect-ratio: 4/5) and (min-height: 960px) {
+  .zodiac-welcome { padding: 158px 24px 24px; }
+  .zodiac-arrival { display: flex; flex-direction: column; justify-content: center; padding: 0; gap: 8px; }
+  .zodiac-stage { width: min(56vw, 100dvh - 706px, 510px); }
+  .zodiac-welcome-copy { width: min(100%, 530px); padding-block: 24px 22px; }
+  .zodiac-fortune { font-size: 14px; }
+}
+@media (min-width: 701px) and (max-width: 920px) {
+  .zodiac-welcome-copy { padding-inline: 24px; }
+  .zodiac-arrival { grid-template-columns: 1fr 1.1fr; gap: 18px; }
+}
+@media (max-width: 700px) {
+  .zodiac-welcome { overflow-x: hidden; }
+}
+@media (max-width: 360px) {
+  .zodiac-fortunes { grid-template-columns: 1fr; gap: 4px; }
+  .zodiac-welcome-copy { padding: 16px; }
+  .zodiac-signature { margin: 6px 0 10px; }
+  .zodiac-calendar-note { margin-top: 5px; }
+}
